@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskMaster</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <img class="logo" src="assets/logo.png" alt="">
+      <h1>TaskMaster</h1>
+    </div>
+    <button id="sound" class="ghost" aria-pressed="true">Sound on</button>
+  </header>
+
+  <section class="card" aria-label="Timer">
+    <div class="ring-wrap" id="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="track" cx="100" cy="100" r="88"/>
+        <circle class="progress" id="progress" cx="100" cy="100" r="88"/>
+      </svg>
+      <div class="ring-text">
+        <div id="display">25:00</div>
+        <div id="status" role="status">Ready</div>
+      </div>
+      <div id="confetti"></div>
+    </div>
+    <div class="controls">
+      <button id="toggle" class="primary">Start</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+    <div class="presets">
+      <button aria-pressed="true" data-min="25">25 min</button>
+      <button aria-pressed="false" data-min="5">5 min</button>
+      <button aria-pressed="false" data-min="15">15 min</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Tasks">
+    <div class="tasks-head">
+      <h2>Tasks</h2>
+      <span id="count"></span>
+    </div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div class="add">
+      <input id="task-input" type="text" placeholder="What do you need to do?" aria-label="New task">
+      <button id="add-btn" class="primary" type="button">Add task</button>
+    </div>
+    <ul id="task-list"></ul>
+    <p id="empty">No tasks yet. Add your first one above.</p>
+  </section>
+</main>
+
+<!-- Order matters: later files use functions from earlier ones -->
+<script src="js/helpers.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/confetti.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/tasks.js"></script>
+</body>
+</html>
